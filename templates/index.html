@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CareTriage ICU Dashboard</title>
+
+<!-- Chart.js for AI graphs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #0b1220, #050814);
+    color: #e2e8f0;
+}
+
+/* HEADER */
+header {
+    padding: 18px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1f2937;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 16px;
+    padding: 20px;
+}
+
+/* GLASS BOX */
+.box {
+    background: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+h2 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #93c5fd;
+    letter-spacing: 1px;
+}
+
+/* PATIENT CARD */
+.patient {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+    background: rgba(31, 41, 55, 0.6);
+    border-left: 5px solid transparent;
+}
+
+.patient:hover {
+    transform: translateX(5px);
+    background: rgba(55, 65, 81, 0.7);
+}
+
+/* ACTIVE PATIENT */
+.patient.active {
+    outline: 2px solid #60a5fa;
+}
+
+/* STATUS COLORS */
+.critical { border-left-color: #ef4444; box-shadow: 0 0 10px #ef4444; }
+.high     { border-left-color: #f97316; }
+.medium   { border-left-color: #eab308; }
+.stable   { border-left-color: #22c55e; }
+
+/* VITALS */
+.vital {
+    padding: 10px;
+    margin: 8px 0;
+    background: rgba(31, 41, 55, 0.4);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ALERT */
+.alert {
+    background: rgba(239, 68, 68, 0.15);
+    border-left: 4px solid #ef4444;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* SCROLL */
+#patientList, #alertBox {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* CHART BOX */
+canvas {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏥 CareTriage ICU Monitoring System (AI Powered)</header>
+
+<div class="container">
+
+    <!-- PATIENTS -->
+    <div class="box">
+        <h2>🧑‍⚕️ PATIENTS</h2>
+        <div id="patientList">Loading...</div>
+    </div>
+
+    <!-- VITALS + AI + GRAPHS -->
+    <div class="box">
+        <h2>📊 LIVE VITALS + AI ANALYSIS</h2>
+
+        <div id="vitalsBox">
+            <div class="vital">Select a patient...</div>
+        </div>
+
+        <!-- AI GRAPHS -->
+        <canvas id="hrChart"></canvas>
+        <canvas id="bpChart"></canvas>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="box">
+        <h2>🚨 ALERT SYSTEM</h2>
+        <div id="alertBox"></div>
+    </div>
+
+</div>
+
+<!-- JS FILE -->
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=4"></script>
+
+</body>
+</html>
